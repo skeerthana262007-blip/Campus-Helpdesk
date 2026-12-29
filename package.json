@@ -1,0 +1,12 @@
+
+
+{
+  "name": "campus-helpdesk",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "npx http-server . -p 5500"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
