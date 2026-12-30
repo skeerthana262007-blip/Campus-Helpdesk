@@ -1,26 +1,24 @@
-# Compiled Object files
-*.o
-*.obj
-*.exe
-*.out
-helpdesk
 
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-.vercel
-.env*
-node_modules
+# Dependencies
 node_modules/
+
+# Environment and secret files
 .env
 .env.local
+.env.*.local
+
+# Logs
 *.log
 puppeteer_log.txt
-temp_app.txt
 temp_log.txt
+
+# Temporary files
+temp_app.txt
 .DS_Store
+
+# Python
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
