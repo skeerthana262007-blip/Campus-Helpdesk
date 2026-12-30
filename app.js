@@ -20,18 +20,27 @@
 /*  Amrita Roll Number Validator                   */
 /* ═══════════════════════════════════════════════ */
 
-const AMRITA_ROLL_REGEX = /^(?<campus>ch|cb|am|bl|my|ke)\.(?<school>en|mb|as|ay|nu|ph|de|la)\.(?<level>u[2-6]|p[1-3])(?<dept>cse|cce|ece|eee|mee|civ|che|bme|aie|ade|mte|agr|bio|arc|elc|phy|mat|chm|eng|mba|bba|mca|bca|msw|llb|llm|bds|mds|bph|mph|bns|mns|bam|mam)(?<year>\d{2})(?<serial>\d{3})$/i;
+/**
+ * Campus Helpdesk Queue System — MVIT Edition
+ * Data Structures: Linked List Queue + Hash Table
+ * Backend: Firebase Authentication + Cloud Firestore
+ * Roll Number: 8-digit MVIT register number
+ */
+
+const MVIT_ROLL_REGEX = /^\d{8}$/;
 
 function parseRollNumber(rollNo) {
-    const m = AMRITA_ROLL_REGEX.exec(rollNo.toLowerCase());
-    if (!m) return null;
+    const value = String(rollNo).trim();
+
+    if (!MVIT_ROLL_REGEX.test(value)) return null;
+
     return {
-        campus: m.groups.campus,
-        school: m.groups.school,
-        level: m.groups.level,
-        dept: m.groups.dept,
-        year: m.groups.year,
-        serial: m.groups.serial
+        campus: 'MVIT',
+        school: 'CSE',
+        level: 'UG',
+        dept: 'CSE',
+        year: value.substring(0, 2),
+        serial: value.substring(2)
     };
 }
 
@@ -1370,5 +1379,3 @@ $('info-modal').addEventListener('click', e => {
 
 renderRouting();
 syncUI(); // Initial empty render
-
-
